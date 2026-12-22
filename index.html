@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -602,7 +602,41 @@
   </footer>
 
   <!-- JavaScript (loaded last for performance) -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
+
+  <!-- Projects dropdown: self-contained -->
+  <style>
+    .has-drop{position:relative}
+    .nav-links .dropdown{position:absolute;top:100%;left:0;min-width:270px;max-height:calc(100vh - 100px);overflow-y:auto;list-style:none;margin:0;padding:8px 0;background:#0d1117;border:1px solid rgba(0,229,255,.15);border-radius:12px;opacity:0;visibility:hidden;z-index:2000}
+    .has-drop:hover .dropdown,.nav-links .has-drop.open .dropdown{opacity:1;visibility:visible}
+    .nav-links .dropdown a{display:block;padding:10px 18px;text-transform:none;letter-spacing:0;cursor:pointer}
+    .nav-links .dropdown a::after{display:none}
+    .mobile-nav{justify-content:flex-start;gap:18px;overflow-y:auto;padding:90px 20px 40px}
+    .mobile-nav a{font-size:1.6rem;flex-shrink:0}
+    .mobile-nav .mobile-sub{font-size:1rem}
+    .mobile-drop{background:none;border:0;cursor:pointer;color:#8b949e;font:700 1.6rem 'Syne',sans-serif;flex-shrink:0}
+    .mobile-subs{display:none;flex-direction:column;align-items:center;gap:14px}
+    .mobile-subs.open{display:flex}
+  </style>
+  <script>
+    window.addEventListener('click', function (e) {
+      var drop = document.querySelector('.has-drop');
+      var toggle = e.target.closest('.drop-toggle');
+      var mobile = e.target.closest('.mobile-drop');
+      if (toggle) {
+        e.preventDefault(); e.stopPropagation();
+        toggle.setAttribute('aria-expanded', drop.classList.toggle('open'));
+        return;
+      }
+      if (mobile) {
+        e.stopPropagation();
+        mobile.setAttribute('aria-expanded', document.querySelector('.mobile-subs').classList.toggle('open'));
+        return;
+      }
+      drop.classList.remove('open');
+      drop.querySelector('.drop-toggle').setAttribute('aria-expanded', 'false');
+    }, true);
+  </script>
 
 </body>
 </html>

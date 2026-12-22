@@ -188,27 +188,3 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
 document.getElementById('back-top').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-
-/* ---- PROJECTS DROPDOWN (click or tap) ---- */
-const drop       = document.querySelector('.has-drop');
-const dropToggle = drop.querySelector('.drop-toggle');
-const setDrop = open => {
-  drop.classList.toggle('open', open);
-  dropToggle.setAttribute('aria-expanded', open);
-};
-dropToggle.addEventListener('click', e => {
-  e.preventDefault();
-  setDrop(!drop.classList.contains('open'));
-});
-document.addEventListener('click', e => {
-  if (!dropToggle.contains(e.target)) setDrop(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') setDrop(false);
-});
-
-const mobileDrop = document.querySelector('.mobile-drop');
-mobileDrop.addEventListener('click', () => {
-  const open = document.querySelector('.mobile-subs').classList.toggle('open');
-  mobileDrop.setAttribute('aria-expanded', open);
-});
