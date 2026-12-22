@@ -1062,3 +1062,7 @@ footer {
 .mobile-drop { background: none; border: 0; cursor: pointer; color: var(--muted); font: 700 1.6rem 'Syne', sans-serif; flex-shrink: 0; }
 .mobile-subs { display: none; flex-direction: column; align-items: center; gap: 14px; }
 .mobile-subs.open { display: flex; }
+.skill-extra { grid-column: 1 / -1; color: var(--muted); line-height: 1.7; }
+.extra-title { font-family: 'Syne', sans-serif; margin: 32px 0 12px; }
+.extra-list { color: var(--muted); line-height: 1.9; list-style-position: inside; }
+.dropdown { max-height: calc(100vh - 100px); overflow-y: auto; }
