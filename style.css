@@ -1048,7 +1048,7 @@ footer {
   padding: 8px 0; background: var(--dark2); border: 1px solid var(--border);
   border-radius: 12px; opacity: 0; visibility: hidden; transition: 0.2s;
 }
-.has-drop:hover .dropdown, .has-drop:focus-within .dropdown { opacity: 1; visibility: visible; }
+.has-drop:hover .dropdown, .has-drop.open .dropdown { opacity: 1; visibility: visible; }
 .nav-links .dropdown a { display: block; padding: 10px 18px; text-transform: none; letter-spacing: 0; }
 .nav-links .dropdown a::after { display: none; }
 .nav-links .dropdown a:hover { color: var(--cyan); }
@@ -1059,3 +1059,6 @@ footer {
 
 .skills-layout { grid-template-columns: 1fr; max-width: 700px; }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+.mobile-drop { background: none; border: 0; cursor: pointer; color: var(--muted); font: 700 1.6rem 'Syne', sans-serif; flex-shrink: 0; }
+.mobile-subs { display: none; flex-direction: column; align-items: center; gap: 14px; }
+.mobile-subs.open { display: flex; }

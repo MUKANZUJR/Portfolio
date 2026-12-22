@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -39,8 +39,9 @@
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li class="has-drop"><a href="#projects">Projects <i class="fa-solid fa-chevron-down"></i></a>
+        <li class="has-drop"><a href="#projects" class="drop-toggle" aria-expanded="false">Projects ▾</a>
           <ul class="dropdown">
+            <li><a href="#projects">All projects</a></li>
             <li><a href="#p-school">School Management System</a></li>
             <li><a href="#p-health">Healthcare Management App</a></li>
             <li><a href="#p-pool">Thread Pool Simulation</a></li>
@@ -66,13 +67,16 @@
     <a href="#home"       class="mobile-link">Home</a>
     <a href="#about"      class="mobile-link">About</a>
     <a href="#skills"     class="mobile-link">Skills</a>
-    <a href="#projects"   class="mobile-link">Projects</a>
+    <button type="button" class="mobile-drop" aria-expanded="false">Projects ▾</button>
+    <div class="mobile-subs">
+    <a href="#projects" class="mobile-link mobile-sub">All projects</a>
     <a href="#p-school" class="mobile-link mobile-sub">School Management System</a>
     <a href="#p-health" class="mobile-link mobile-sub">Healthcare Management App</a>
     <a href="#p-pool" class="mobile-link mobile-sub">Thread Pool Simulation</a>
     <a href="#p-hotel" class="mobile-link mobile-sub">MyHostel</a>
     <a href="#p-mine" class="mobile-link mobile-sub">BI-MOIMS</a>
     <a href="#p-avryn" class="mobile-link mobile-sub">ARVYN Store</a>
+    </div>
     <a href="#experience" class="mobile-link">Experience</a>
     <a href="#contact"    class="mobile-link">Contact</a>
   </nav>
@@ -517,7 +521,7 @@
   </footer>
 
   <!-- JavaScript (loaded last for performance) -->
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 
 </body>
 </html>
