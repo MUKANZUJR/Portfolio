@@ -2,39 +2,6 @@
    Mukanzu Royd | Portfolio — script.js
    ============================================================ */
 
-/* ---- PRELOADER ---- */
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('preloader').classList.add('hidden');
-  }, 1900);
-});
-
-/* ---- CUSTOM CURSOR ---- */
-const dot  = document.getElementById('cursor-dot');
-const ring = document.getElementById('cursor-ring');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  dot.style.left = mouseX + 'px';
-  dot.style.top  = mouseY + 'px';
-});
-
-(function animRing() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  ring.style.left = ringX + 'px';
-  ring.style.top  = ringY + 'px';
-  requestAnimationFrame(animRing);
-})();
-
-document.querySelectorAll('a, button, .tech-item, .project-card, .filter-tab, .social-btn')
-  .forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-  });
-
 /* ---- SCROLL EVENTS ---- */
 window.addEventListener('scroll', () => {
 
@@ -135,12 +102,10 @@ animParticles();
 
 /* ---- TYPING EFFECT ---- */
 const phrases = [
-  'Mukanzu Royd',
   'Full-Stack Web Developer',
   'Systems Programmer',
   'Psycho-Social Counselor',
   'Youth Advocate & Humanitarian',
-  'Problem Solver 🚀'
 ];
 
 let phraseIdx = 0, charIdx = 0, deleting = false, pause = false;
@@ -163,7 +128,7 @@ function typeLoop() {
     setTimeout(typeLoop, 35);
   }
 }
-setTimeout(typeLoop, 2200);
+setTimeout(typeLoop, 600);
 
 /* ---- SCROLL REVEAL (IntersectionObserver) ---- */
 const revealEls = document.querySelectorAll('.reveal');
@@ -173,37 +138,6 @@ const revealObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 revealEls.forEach(el => revealObs.observe(el));
-
-/* ---- ANIMATED COUNTERS ---- */
-const counters = document.querySelectorAll('.stat-number[data-target]');
-const countObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el     = e.target;
-    const target = +el.dataset.target;
-    let current  = 0;
-    const step   = Math.ceil(target / 50);
-    const timer  = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = current + (target === 100 ? '%' : '+');
-      if (current >= target) clearInterval(timer);
-    }, 30);
-    countObs.unobserve(el);
-  });
-}, { threshold: 0.5 });
-counters.forEach(c => countObs.observe(c));
-
-/* ---- SKILL BARS ---- */
-const skillBars = document.querySelectorAll('.skill-bar-fill');
-const barObs    = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.width = e.target.dataset.pct + '%';
-      barObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.3 });
-skillBars.forEach(b => barObs.observe(b));
 
 /* ---- PROJECT FILTER ---- */
 document.querySelectorAll('.filter-tab').forEach(btn => {
@@ -226,28 +160,28 @@ const mobileNav = document.getElementById('mobile-nav');
 
 ham.addEventListener('click', () => {
   ham.classList.toggle('open');
+  ham.setAttribute('aria-expanded', ham.classList.contains('open'));
   mobileNav.classList.toggle('open');
   document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
 });
 
 document.querySelectorAll('.mobile-link').forEach(link => {
   link.addEventListener('click', () => {
+    ham.setAttribute('aria-expanded', 'false');
     ham.classList.remove('open');
     mobileNav.classList.remove('open');
     document.body.style.overflow = '';
   });
 });
 
-/* ---- CONTACT FORM ---- */
+/* ---- CONTACT FORM (opens the visitor's email app) ---- */
 document.getElementById('contact-form').addEventListener('submit', function (e) {
   e.preventDefault();
-  const btn = this.querySelector('.form-submit');
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-  btn.disabled  = true;
-  setTimeout(() => {
-    document.getElementById('contact-form').style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
-  }, 1600);
+  const val = id => document.getElementById(id).value.trim();
+  const subject = val('f-subject') || 'Portfolio enquiry';
+  const body = `${val('f-message')}\n\nFrom: ${val('f-name')} (${val('f-email')})`;
+  window.location.href = `mailto:mukanzuroyd@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('form-success').style.display = 'block';
 });
 
 /* ---- BACK TO TOP ---- */
